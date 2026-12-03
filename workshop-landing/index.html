@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build Your First AI Agent LIVE in 3 Hours. No Coding Needed. | Anurag Manik</title>
+<meta name="description" content="Live online workshop on Saturday, 19 December, 12–3 PM IST. Build your own AI agent with zero code. ₹299. Hosted by Anurag Manik, winner of India's biggest AI hackathon.">
+<meta property="og:title" content="Build Your First AI Agent LIVE in 3 Hours. No Coding Needed.">
+<meta property="og:description" content="Saturday, 19 December, 12–3 PM IST. Live, online, zero code. ₹299.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/anurag-suit.jpg">
+<meta name="theme-color" content="#241A45">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#241A45;
+  --ink-2:#33275F;
+  --marigold:#FFB627;
+  --marigold-deep:#D98E00;
+  --alert:#E23E3E;
+  --paper:#FFFFFF;
+  --lilac:#F2EFFA;
+  --text:#231F33;
+  --muted:#5D5873;
+  --rule:#DDD8EA;
+  --wa-wall:#ECE5DD;
+  --wa-in:#FFFFFF;
+  --wa-out:#D9FDD3;
+  --wrap:1120px;
+  --narrow:720px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--text);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55;font-stretch:100%}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+.narrow{max-width:var(--narrow);margin:0 auto;padding:0 20px}
+
+/* Headings: condensed, heavy, sentence case */
+h1,h2,h3{font-stretch:72%;font-weight:800;line-height:1;letter-spacing:-.005em;margin:0}
+h1{font-size:clamp(44px,6.2vw,70px)}
+h2{font-size:clamp(34px,5vw,54px);margin-bottom:24px}
+h3{font-size:24px;font-stretch:80%;line-height:1.1}
+p{margin:0 0 16px}
+
+/* ---------- Urgency bar ---------- */
+.bar{position:sticky;top:0;z-index:50;background:var(--alert);color:#fff;font-size:15px}
+.bar .wrap{display:flex;align-items:center;justify-content:center;gap:14px;min-height:44px;padding-top:6px;padding-bottom:6px;flex-wrap:wrap;text-align:center}
+.bar strong{font-stretch:112%;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.bar a{background:#fff;color:var(--alert);text-decoration:none;font-weight:800;font-size:14px;padding:6px 12px;border-radius:6px;white-space:nowrap}
+@media (max-width:640px){.bar a{display:none}}
+
+/* ---------- Buttons ---------- */
+.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;
+  background:var(--marigold);color:var(--ink);text-decoration:none;border-radius:12px;
+  padding:16px 20px 15px;font-weight:900;font-size:22px;font-stretch:88%;line-height:1.1;text-align:center;
+  box-shadow:0 5px 0 var(--marigold-deep);transition:transform .08s ease,box-shadow .08s ease}
+.btn small{font-weight:600;font-size:14px;font-stretch:100%;opacity:.85}
+.btn:hover{background:#FFC24D}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--marigold-deep)}
+.btn-wrap{max-width:460px}
+.btn-note{font-size:14px;color:var(--muted);margin:14px 0 0;text-align:center}
+
+/* ---------- Hero ---------- */
+.hero{background:var(--ink);color:#fff;padding:40px 0 64px}
+.hero-grid{display:grid;gap:28px;grid-template-areas:"pre" "head" "photo" "ticket"}
+.pre{grid-area:pre;font-size:16px;color:#CFC6EA;margin:0;border-left:4px solid var(--marigold);padding-left:12px}
+.head{grid-area:head}
+.head .sub{font-size:19px;color:#E4DEF5;margin-top:18px;max-width:34em}
+.head .sub b{color:#fff}
+.photo-col{grid-area:photo}
+.m-cta{margin-top:24px}
+@media (min-width:920px){.m-cta{display:none}}
+.ticket-col{grid-area:ticket}
+@media (min-width:920px){
+  .hero{padding:64px 0 88px}
+  .hero-grid{grid-template-columns:1.12fr .88fr;column-gap:56px;row-gap:28px;
+    grid-template-areas:"pre photo" "head photo" "ticket photo";align-items:start}
+  .photo-col{position:relative}
+}
+
+/* Host photo + credentials */
+.portrait{position:relative;border-radius:18px;overflow:hidden;background:var(--ink-2);aspect-ratio:4/5;max-height:560px;width:100%}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.portrait .missing{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#B9AEDF;text-align:center;padding:24px;
+  background:repeating-linear-gradient(135deg,#2E2357 0 14px,#33275F 14px 28px)}
+.portrait .missing b{font-size:64px;font-stretch:72%;color:#fff;line-height:1}
+.portrait.no-photo img{display:none}
+.portrait.no-photo .missing{display:flex}
+.nameplate{position:absolute;left:14px;bottom:14px;right:14px;background:rgba(36,26,69,.88);backdrop-filter:blur(6px);border-radius:12px;padding:12px 16px}
+.nameplate b{display:block;font-size:24px;font-stretch:76%;font-weight:800;line-height:1.1}
+.nameplate span{font-size:14px;color:#D6CEF0}
+.creds{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.creds li{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;font-size:16px;line-height:1.35;color:#EDE9F8}
+.creds li::before{content:"";width:12px;height:12px;margin-top:4px;background:var(--marigold);border-radius:3px;transform:rotate(45deg)}
+.creds li b{color:#fff}
+.quote{margin:20px 0 0;font-size:18px;line-height:1.4;color:#fff;font-style:italic;border-top:1px solid #4A3D7E;padding-top:16px}
+
+/* Ticket */
+.ticket{background:#fff;color:var(--ink);border-radius:18px;padding:22px 20px 24px;position:relative;max-width:560px}
+.ticket::before,.ticket::after{content:"";position:absolute;top:124px;width:22px;height:22px;border-radius:50%;background:var(--ink)}
+.ticket::before{left:-11px}.ticket::after{right:-11px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;padding-bottom:20px;border-bottom:2px dashed var(--rule);margin-bottom:18px}
+.facts div{font-size:14px;color:var(--muted);line-height:1.3}
+.facts b{display:block;color:var(--ink);font-size:20px;font-stretch:80%;font-weight:800;line-height:1.15}
+.clock-label{font-size:14px;color:var(--muted);margin:0 0 8px}
+.clock{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}
+.clock div{background:var(--lilac);border-radius:10px;text-align:center;padding:10px 0 8px}
+.clock b{display:block;font-size:34px;font-stretch:112%;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.clock span{font-size:12px;color:var(--muted)}
+.clock.over{display:none}
+.clock-over{display:none;font-weight:800;color:var(--alert);margin-bottom:16px}
+
+/* ---------- Press strip ---------- */
+.press{border-bottom:1px solid var(--rule);padding:22px 0}
+.press .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;justify-content:center}
+.press p{margin:0;font-size:14px;color:var(--muted)}
+.press a{text-decoration:none;font-weight:800;font-stretch:80%;font-size:18px;color:#8A84A0}
+.press a:hover{color:var(--ink)}
+
+/* ---------- Sections ---------- */
+section.block{padding:72px 0}
+section.tint{background:var(--lilac)}
+@media (min-width:920px){section.block{padding:104px 0}}
+.lede{font-size:20px;color:var(--muted);max-width:36em}
+
+/* Chat */
+.chat-grid{display:grid;gap:36px;align-items:center}
+@media (min-width:920px){.chat-grid{grid-template-columns:.9fr 1.1fr;gap:64px}}
+.phone{background:var(--wa-wall);border-radius:22px;padding:18px 14px 20px;max-width:440px;width:100%;justify-self:center;box-shadow:0 0 0 8px #fff,0 0 0 9px var(--rule)}
+.phone-top{display:flex;align-items:center;gap:10px;font-size:14px;color:#3B4A54;margin:0 4px 14px}
+.phone-top i{width:34px;height:34px;border-radius:50%;background:var(--ink);display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;font-size:13px}
+.phone-top span{display:block;font-size:12px;color:#667781}
+.msg{max-width:86%;padding:8px 10px 6px;border-radius:10px;font-size:15.5px;line-height:1.4;margin:0 0 8px;position:relative;box-shadow:0 1px 0 rgba(11,20,26,.13);color:#111B21}
+.msg.in{background:var(--wa-in);border-top-left-radius:2px}
+.msg.out{background:var(--wa-out);margin-left:auto;border-top-right-radius:2px;font-weight:600}
+.msg time{display:block;text-align:right;font-size:11px;color:#667781;margin-top:2px}
+.js .phone .msg{opacity:0;transform:translateY(6px)}
+.js .phone.play .msg{animation:pop .35s ease forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.js .phone .msg{opacity:1;transform:none}.js .phone.play .msg{animation:none}}
+
+/* Deal */
+.deal{font-size:clamp(28px,4.2vw,44px);font-stretch:76%;font-weight:800;line-height:1.08;margin:0 0 22px}
+.deal-soft{font-size:20px;color:var(--muted);margin-bottom:32px}
+
+/* Agent explainer */
+.jobs{display:grid;gap:0;margin-top:32px;border-top:2px solid var(--ink)}
+.jobs div{padding:18px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:baseline}
+.jobs b{font-size:28px;font-stretch:72%;font-weight:800;color:var(--ink);line-height:1}
+@media (max-width:520px){.jobs div{grid-template-columns:1fr;gap:4px}}
+
+/* Agenda (a real sequence) */
+.agenda{list-style:none;margin:32px 0 0;padding:0;counter-reset:step;display:grid;gap:0}
+.agenda li{counter-increment:step;display:grid;grid-template-columns:64px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--rule)}
+.agenda li:last-child{border-bottom:1px solid var(--rule)}
+.agenda li::before{content:counter(step);font-size:48px;font-stretch:72%;font-weight:800;line-height:.9;color:var(--ink)}
+.agenda h3{margin-bottom:6px}
+.agenda p{margin:0;color:var(--muted)}
+.agenda li.bonus::before{content:"+";color:var(--marigold-deep)}
+.agenda li.bonus h3 em{font-style:normal;background:var(--marigold);padding:0 6px;border-radius:4px;font-size:16px;font-stretch:100%;vertical-align:middle;margin-left:6px}
+
+/* Testimonials */
+.rating{display:flex;align-items:baseline;gap:12px;margin-bottom:32px}
+.rating b{font-size:64px;font-stretch:72%;font-weight:800;line-height:.9;color:var(--ink)}
+.rating span{color:var(--muted)}
+.quotes{columns:1;column-gap:32px}
+@media (min-width:760px){.quotes{columns:2}}
+@media (min-width:1040px){.quotes{columns:3}}
+.quotes figure{break-inside:avoid;margin:0 0 28px;padding-left:18px;border-left:4px solid var(--marigold)}
+.quotes blockquote{margin:0 0 10px;font-size:17px;line-height:1.5}
+.quotes figcaption{font-weight:800;font-stretch:80%;font-size:18px;color:var(--ink)}
+
+/* Offer box */
+.offer{display:grid;gap:40px;align-items:start}
+@media (min-width:920px){.offer{grid-template-columns:1fr 1fr;gap:64px}}
+.gets{list-style:none;margin:0;padding:0}
+.gets li{display:flex;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--rule);font-size:20px;font-weight:700;font-stretch:90%}
+.gets li svg{flex:none}
+.pricebox{background:var(--ink);color:#fff;border-radius:18px;padding:28px 24px}
+.pricebox .amt{font-size:88px;font-stretch:72%;font-weight:800;line-height:.9;margin:0 0 6px}
+.pricebox .amt small{font-size:22px;font-stretch:100%;font-weight:600;color:#CFC6EA;margin-left:8px}
+.pricebox p{color:#E4DEF5}
+.pricebox .clock div{background:#3A2C6B}
+.pricebox .clock b{color:#fff}
+.pricebox .clock span,.pricebox .clock-label{color:#CFC6EA}
+.why{margin-top:28px;padding-top:24px;border-top:1px solid var(--rule)}
+
+/* Who */
+.who{display:grid;gap:40px}
+@media (min-width:860px){.who{grid-template-columns:1.2fr .8fr;gap:64px}}
+.personas{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:2px solid var(--ink)}
+.personas div{padding:22px 12px 22px 0;border-bottom:1px solid var(--rule);font-size:26px;font-stretch:76%;font-weight:800;line-height:1.05;color:var(--ink)}
+.not h3{margin-bottom:14px;color:var(--alert)}
+.not ul{margin:0;padding-left:20px}
+.not li{margin-bottom:12px}
+
+/* Press section */
+.press-grid{display:grid;gap:40px}
+@media (min-width:920px){.press-grid{grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}}
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:16px;overflow:hidden;cursor:pointer;background:#000 center/cover no-repeat;color:#fff;font:inherit;text-align:left}
+.yt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.75))}
+.yt .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--marigold);display:grid;place-items:center;z-index:1}
+.yt .cap{position:absolute;left:18px;right:18px;bottom:14px;z-index:1;font-weight:700;font-size:16px;line-height:1.3}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.articles{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.articles li{border-bottom:1px solid var(--rule)}
+.articles a{display:block;padding:16px 0;text-decoration:none}
+.articles a span{display:block;font-size:14px;color:var(--muted)}
+.articles a b{font-size:20px;font-stretch:84%;font-weight:800;line-height:1.2;color:var(--ink)}
+.articles a:hover b{text-decoration:underline}
+.also{font-size:15px;color:var(--muted);margin-top:18px}
+.also a{color:var(--text)}
+
+/* FAQ */
+.faq details{border-bottom:1px solid var(--rule)}
+.faq details:first-of-type{border-top:2px solid var(--ink)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;position:relative;font-size:21px;font-stretch:84%;font-weight:800;color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:30px;font-weight:600;color:var(--marigold-deep)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 0 20px;margin:0;color:var(--muted)}
+
+/* Final CTA */
+.final{background:var(--ink);color:#fff;text-align:center}
+.final h2{margin-left:auto;margin-right:auto;max-width:14em}
+.final .wrap>p{color:#E4DEF5;max-width:34em;margin:0 auto 28px;font-size:19px}
+.final .ticket{margin:0 auto;text-align:left}
+
+/* Footer */
+footer{background:#1A1233;color:#BDB4D9;font-size:14px;padding:40px 0 120px}
+footer a{color:#fff}
+footer details{border-top:1px solid #33275F;padding:12px 0}
+footer summary{cursor:pointer;color:#fff;font-weight:700}
+footer details div{white-space:pre-line;padding-top:12px;line-height:1.6}
+footer .copy{margin-top:20px}
+
+/* Sticky mobile CTA */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--rule);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;transform:translateY(110%);transition:transform .2s ease;box-shadow:0 -6px 20px rgba(36,26,69,.12)}
+.dock.show{transform:none}
+.dock .d-info{flex:1;min-width:0;line-height:1.2}
+.dock .d-info b{display:block;font-size:22px;font-stretch:76%;font-weight:800;color:var(--ink)}
+.dock .d-info span{font-size:13px;color:var(--alert);font-weight:700;font-variant-numeric:tabular-nums}
+.dock .btn{width:auto;flex:none;font-size:18px;padding:12px 18px 11px;box-shadow:0 4px 0 var(--marigold-deep)}
+@media (min-width:920px){.dock{display:none}}
+@media (prefers-reduced-motion:reduce){.dock{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- Urgency bar: counts down to the real workshop start -->
+<div class="bar" role="region" aria-label="Workshop countdown">
+  <div class="wrap">
+    <span>Live workshop starts in <strong data-countdown="compact">16d 00h 00m 00s</strong></span>
+    <a href="#seat">Reserve my seat for ₹299</a>
+  </div>
+</div>
+
+<!-- ========== HERO ========== -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <p class="pre">For anyone who can type a message in English or Hindi. Zero coding.</p>
+
+    <div class="head">
+      <h1>Build your first AI agent live in 3 hours. No coding needed.</h1>
+      <p class="sub"><b>700+ people who couldn't code have already built their own AI agent.</b> Picture this: a customer sends a message, and your AI agent replies on its own. And you built it. On Saturday, 19 December, it's your turn.</p>
+      <div class="btn-wrap m-cta"><a class="btn" data-checkout data-cta="hero-mobile" href="https://superprofile.bio/vp/product-6b0ddbe3148ab500076abdca">Reserve my seat for ₹299<small>Sat, 19 Dec, 12–3 PM IST, live online</small></a></div>
+    </div>
+
+    <div class="photo-col">
+      <div class="portrait" id="portrait">
+        <img src="assets/anurag-suit.jpg" alt="Anurag Manik, host of the workshop" width="800" height="1000"
+             onerror="this.parentNode.classList.add('no-photo')">
+        <div class="missing" aria-hidden="true"><b>AM</b>Suit photo goes here<br>(assets/anurag-suit.jpg)</div>
+        <div class="nameplate"><b>Anurag Manik</b><span>Your host</span></div>
+      </div>
+      <ul class="creds" aria-label="Anurag Manik's credentials">
+        <li><span><b>Winner of India's biggest AI hackathon</b>: 1st place, India AI Impact Buildathon</span></li>
+        <li><span>Honoured by the <b>Chief Minister of Chhattisgarh</b></span></li>
+        <li><span><b>Google Top 100 AI Builders</b></span></li>
+        <li><span><b>Claude and IBM certified</b></span></li>
+        <li><span><b>Best Project at IIT Patna</b></span></li>
+        <li><span>Finalist for <b>AI Contribution in Chhattisgarh</b></span></li>
+        <li><span>As seen on <b>IBC24</b>, in the <b>Govt. of Chhattisgarh</b> release and 8 more outlets</span></li>
+      </ul>
+      <p class="quote">"I don't just talk about AI. I build with it, and I win with it."</p>
+    </div>
+
+    <div class="ticket-col" id="seat">
+      <div class="ticket">
+        <div class="facts">
+          <div><b>Sat, 19 Dec</b>Date</div>
+          <div><b>12–3 PM IST</b>3 hours, live</div>
+          <div><b>Online</b>Laptop to build along</div>
+          <div><b>4.8 rating</b>700+ have built theirs</div>
+        </div>
+        <p class="clock-label">Workshop starts in</p>
+        <div class="clock" data-countdown="boxes" aria-live="off">
+          <div><b data-u="d">16</b><span>days</span></div>
+          <div><b data-u="h">00</b><span>hours</span></div>
+          <div><b data-u="m">00</b><span>mins</span></div>
+          <div><b data-u="s">00</b><span>secs</span></div>
+        </div>
+        <p class="clock-over" data-countdown-over>This batch has started. Tap below for the next one.</p>
+        <div class="btn-wrap">
+          <a class="btn" data-checkout data-cta="hero" href="https://superprofile.bio/vp/product-6b0ddbe3148ab500076abdca">Reserve my seat for ₹299<small>Certificate + private WhatsApp community included</small></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ========== AS SEEN ON ========== -->
+<nav class="press" aria-label="Press coverage">
+  <div class="wrap">
+    <p>As seen on</p>
+    <a href="https://www.youtube.com/watch?v=mDIwWkAD1II" target="_blank" rel="noopener">IBC24</a>
+    <a href="https://dprcg.gov.in/post/1771500453/Raipur-Chhattisgarh-s-flag-flies-high-on-the-national-stage-in-the-world-of-AI-Anurag-Manik-and-Aastha-Manik-from-Raipur-secured-first-place-in-the-India-AI-Impact-Buildathon" target="_blank" rel="noopener">Govt. of Chhattisgarh</a>
+    <a href="https://organiser.org/2026/03/05/342468/bharat/use-ai-like-a-gym-not-a-wheelchair-says-anurag-manik-co-founder-of-ai-powered-app-kartavya/" target="_blank" rel="noopener">Organiser</a>
+    <a href="https://www.tarunmitra.in/state/chhattisgarh/raipurs-anurag-and-aastha-were-the-toppers-in-india-ai/article-128032" target="_blank" rel="noopener">Tarun Mitra</a>
+    <a href="https://tehelkaind.com/chhattisgarh-shines-on-the-national-stage-in-the-world-of-ai-anurag-manik-and-aastha-manik-from-raipur-secure-first-place-at-the-india-ai-impact-buildathon/" target="_blank" rel="noopener">Tehelka</a>
+    <a href="https://www.newsind24x7.com/chhattisgarh-shines-on-the-national-ai-stage-raipurs-aastha-manik-and-anurag-manik-secure-first-place-at-india-ai-impact-buildathon/" target="_blank" rel="noopener">News IND24</a>
+  </div>
+</nav>
+
+<!-- ========== SOUND FAMILIAR (chat) ========== -->
+<section class="block tint" aria-labelledby="familiar">
+  <div class="wrap chat-grid">
+    <div>
+      <h2 id="familiar">Sound familiar?</h2>
+      <p class="lede">If you've asked yourself even one of these, this workshop is for you.</p>
+    </div>
+    <div class="phone" id="phone">
+      <div class="phone-top"><i>AI</i><div>Your AI agent questions<span>6 messages</span></div></div>
+      <p class="msg in">AI agent banana hai, par start kahan se karun?<time>11:02</time></p>
+      <p class="msg in">Python seekhna zaroori hai, ya bina coding ke bhi agent ban sakta hai?<time>11:02</time></p>
+      <p class="msg in">Tutorials dekh liye. Ab aisa kya banaun jo kisi business ke kaam aaye?<time>11:03</time></p>
+      <p class="msg in">Demo mein toh chal gaya… real customer ne kuch unexpected pooch liya toh?<time>11:03</time></p>
+      <p class="msg in">Client ko kya bolun? Kitna charge karun?<time>11:04</time></p>
+      <p class="msg in">₹299 mein khud build karunga, ya bas slides aur ek aur course ka pitch?<time>11:04</time></p>
+      <p class="msg out">You'll build it yourself. Live, in 3 hours, with zero code. All 6 answered on 19 Dec.<time>11:05 ✓✓</time></p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== THE DEAL ========== -->
+<section class="block" aria-labelledby="deal">
+  <div class="narrow">
+    <h2 id="deal">Here's the deal</h2>
+    <p class="deal">Watching AI videos won't help you build anything. So in this workshop, we don't just teach. We build an AI agent together. Live. In 3 hours.</p>
+    <p class="deal-soft">You don't need to code. You don't need Python. If you can type a message in English or Hindi, you can build an AI agent.</p>
+    <div class="btn-wrap"><a class="btn" data-checkout data-cta="deal" href="https://superprofile.bio/vp/product-6b0ddbe3148ab500076abdca">Reserve my seat for ₹299<small>Sat, 19 Dec, 12–3 PM IST</small></a></div>
+  </div>
+</section>
+
+<!-- ========== WHAT IS AN AI AGENT ========== -->
+<section class="block tint" aria-labelledby="what">
+  <div class="narrow">
+    <h2 id="what">What is an AI agent?</h2>
+    <p class="lede">A smart helper that works for you. You tell it what to do in simple words, then it does the job on its own: replying to customers, answering questions or following up with leads, all day and all night.</p>
+    <div class="jobs">
+      <div><b>2 AM</b><span>It replies to customers while you sleep.</span></div>
+      <div><b>Every lead</b><span>It follows up with every enquiry, not just the ones you remember.</span></div>
+      <div><b>Your rules</b><span>It knows your prices and your rules, and answers the way you would.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== AGENDA ========== -->
+<section class="block" aria-labelledby="learn">
+  <div class="narrow">
+    <h2 id="learn">What you'll do in 3 hours</h2>
+    <p class="lede">One build, start to finish. You leave with an agent that works.</p>
+    <ol class="agenda">
+      <li><div><h3>Build with zero code</h3><p>Plain English or Hindi instructions. No Python, no setup headaches.</p></div></li>
+      <li><div><h3>Pick the right agent</h3><p>Start with one job a business already does, like following up on enquiries, and solve that first.</p></div></li>
+      <li><div><h3>See our real agents</h3><p>Working agents we've built, shown live, so you know what good looks like.</p></div></li>
+      <li><div><h3>Make it customer-ready</h3><p>So it handles a real customer's unexpected question, not just the demo.</p></div></li>
+      <li><div><h3>Test it properly</h3><p>Find where it gets confused, and decide when it should hand over to a human.</p></div></li>
+      <li><div><h3>Agents as a team</h3><p>How several agents can split the work between them.</p></div></li>
+      <li class="bonus"><div><h3>Sell your agent <em>Bonus</em></h3><p>What to say to a client, and how to quote setup, running cost and maintenance.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ========== TESTIMONIALS ========== -->
+<section class="block tint" aria-labelledby="said">
+  <div class="wrap">
+    <h2 id="said">What past builders said</h2>
+    <div class="rating"><b>4.8</b><span>rating from people who built their first agent with us</span></div>
+    <div class="quotes">
+      <figure><blockquote>"Mujhe laga tha pehle Python seekhni padegi. Workshop mein maine bas plain English mein instructions diye aur apna pehla AI agent bana liya. Sabse achhi baat? Main khud build kar rahi thi, sirf dekh nahi rahi thi."</blockquote><figcaption>Hemani</figcaption></figure>
+      <figure><blockquote>"I'd watched enough tutorials to know what an AI agent was, but I'd never actually built one. The live, step-by-step build is what made ₹299 worth it. Whenever I got stuck, I could ask right away."</blockquote><figcaption>Smita</figcaption></figure>
+      <figure><blockquote>"I came in planning to build a generic chatbot. The WhatsApp example showed me a smarter way to start: pick one job a business already does, like following up on enquiries, and solve that first."</blockquote><figcaption>Saket</figcaption></figure>
+      <figure><blockquote>"My agent worked perfectly on the question I'd planned. Then I tried a vague customer message and saw exactly where it got confused. Testing for that, and deciding when to hand over to a human, was the most useful part."</blockquote><figcaption>Shreyansh</figcaption></figure>
+      <figure><blockquote>"Pehle samajh hi nahi aata tha ki client ko kya bolun ya kitna quote karun. Ab mera pitch simple hai: ek problem dikhao, ek demo dikhao, aur setup, running cost aur maintenance alag-alag quote karo."</blockquote><figcaption>Anand</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ========== OFFER ========== -->
+<section class="block" aria-labelledby="get">
+  <div class="wrap offer">
+    <div>
+      <h2 id="get">Everything you get for ₹299</h2>
+      <ul class="gets">
+        <li><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#FFB627"/><path d="M7.5 13.5l3.5 3.5 7.5-8" fill="none" stroke="#241A45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>3 hours, live</li>
+        <li><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#FFB627"/><path d="M7.5 13.5l3.5 3.5 7.5-8" fill="none" stroke="#241A45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Build along with us, step by step</li>
+        <li><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#FFB627"/><path d="M7.5 13.5l3.5 3.5 7.5-8" fill="none" stroke="#241A45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Live Q&amp;A when you get stuck</li>
+        <li><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#FFB627"/><path d="M7.5 13.5l3.5 3.5 7.5-8" fill="none" stroke="#241A45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Certificate of completion</li>
+        <li><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#FFB627"/><path d="M7.5 13.5l3.5 3.5 7.5-8" fill="none" stroke="#241A45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Private WhatsApp community</li>
+      </ul>
+      <div class="why">
+        <h3>Why only ₹299?</h3>
+        <p style="margin-top:10px;color:var(--muted)">Because the hardest part is not the money. It's building your first agent. Once you build one yourself, AI stops being something you just watch. It becomes something you can use, and even sell. We want to get you there fast.</p>
+      </div>
+    </div>
+    <div class="pricebox">
+      <p class="amt">₹299<small>one seat</small></p>
+      <p>Saturday, 19 December, 12–3 PM IST. Live online.</p>
+      <p class="clock-label">Workshop starts in</p>
+      <div class="clock" data-countdown="boxes">
+        <div><b data-u="d">16</b><span>days</span></div>
+        <div><b data-u="h">00</b><span>hours</span></div>
+        <div><b data-u="m">00</b><span>mins</span></div>
+        <div><b data-u="s">00</b><span>secs</span></div>
+      </div>
+      <p class="clock-over" data-countdown-over>This batch has started. Tap below for the next one.</p>
+      <a class="btn" data-checkout data-cta="offer" href="https://superprofile.bio/vp/product-6b0ddbe3148ab500076abdca">Reserve my seat for ₹299<small>Joining details in the WhatsApp group</small></a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== WHO ========== -->
+<section class="block tint" aria-labelledby="who">
+  <div class="wrap who">
+    <div>
+      <h2 id="who">For people who'd rather build than watch</h2>
+      <div class="personas">
+        <div>Students and freshers</div>
+        <div>Working professionals</div>
+        <div>Freelancers and agencies</div>
+        <div>Business owners</div>
+      </div>
+    </div>
+    <div class="not">
+      <h3>This is not for you if:</h3>
+      <ul>
+        <li>You want to get rich overnight. We show you how to build and sell agents. You still have to do the work.</li>
+        <li>You only want to watch. This is a build-along. Come ready to build.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========== IN THE NEWS ========== -->
+<section class="block" aria-labelledby="news">
+  <div class="wrap press-grid">
+    <div>
+      <h2 id="news">On TV, in print and in the Govt. release</h2>
+      <button class="yt" id="yt" type="button" style="background-image:url('https://i.ytimg.com/vi/mDIwWkAD1II/hqdefault.jpg')" aria-label="Play the IBC24 interview with Anurag Manik">
+        <span class="play" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M10 7l14 8-14 8z" fill="#241A45"/></svg></span>
+        <span class="cap">IBC24 podcast: how to become an AI expert. 54-minute interview, in Hindi.</span>
+      </button>
+    </div>
+    <div>
+      <ul class="articles">
+        <li><a href="https://dprcg.gov.in/post/1771500453/Raipur-Chhattisgarh-s-flag-flies-high-on-the-national-stage-in-the-world-of-AI-Anurag-Manik-and-Aastha-Manik-from-Raipur-secured-first-place-in-the-India-AI-Impact-Buildathon" target="_blank" rel="noopener"><span>Government of Chhattisgarh (DPR)</span><b>Official news of our 1st place win</b></a></li>
+        <li><a href="https://organiser.org/2026/03/05/342468/bharat/use-ai-like-a-gym-not-a-wheelchair-says-anurag-manik-co-founder-of-ai-powered-app-kartavya/" target="_blank" rel="noopener"><span>Organiser</span><b>"Use AI like a gym, not a wheelchair"</b></a></li>
+        <li><a href="https://www.tarunmitra.in/state/chhattisgarh/raipurs-anurag-and-aastha-were-the-toppers-in-india-ai/article-128032" target="_blank" rel="noopener"><span>Tarun Mitra</span><b>"Chief Minister gave his praise"</b></a></li>
+      </ul>
+      <p class="also">Also covered by
+        <a href="https://www.newsind24x7.com/chhattisgarh-shines-on-the-national-ai-stage-raipurs-aastha-manik-and-anurag-manik-secure-first-place-at-india-ai-impact-buildathon/" target="_blank" rel="noopener">News IND24</a>,
+        <a href="https://tehelkaind.com/chhattisgarh-shines-on-the-national-stage-in-the-world-of-ai-anurag-manik-and-aastha-manik-from-raipur-secure-first-place-at-the-india-ai-impact-buildathon/" target="_blank" rel="noopener">Tehelka</a>,
+        <a href="https://jantaserishta.com/local/chhattisgarh/chhattisgarhs-flag-also-flew-high-on-the-national-stage-in-the-world-of-ai-4592748" target="_blank" rel="noopener">Janta Se Rishta</a>,
+        <a href="https://editiontoday.in/chhattisgarhs-flag-hoisted-on-the-national-stage-in-the-world-of-ai-anurag-manik-and-aastha-manik-of-raipur-achieved-success-in-india-ai-impact-buildathon/" target="_blank" rel="noopener">Edition Today</a>,
+        <a href="https://4thnation.com/states/india-ai-impact-buildathon-raipur-anurag-aastha-manik/" target="_blank" rel="noopener">4thNation</a> and
+        <a href="https://www.newsminimalist.com/articles/chhattisgarh-duo-wins-national-ai-buildathon-with-fraud-detection-app-a4bf8218" target="_blank" rel="noopener">News Minimalist</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section class="block tint faq" aria-labelledby="faq">
+  <div class="narrow">
+    <h2 id="faq">Questions</h2>
+    <details><summary>Do I need to know coding?</summary><p>No. Zero coding. If you can type a message in English or Hindi, you can build this agent.</p></details>
+    <details><summary>When is the workshop?</summary><p>Saturday, 19 December, 12 PM – 3 PM IST. It's 100% live and online.</p></details>
+    <details><summary>How do I join after paying?</summary><p>Right after payment you'll be taken straight to our WhatsApp group. The joining link and all updates will be shared there.</p></details>
+    <details><summary>Do I need a laptop, or can I join from my phone?</summary><p>To build your own agent along with us, you'll need a laptop and a stable internet connection. If you only want to watch, you can join the live workshop from your phone. Setup details will be shared in the WhatsApp group before the workshop.</p></details>
+    <details><summary>Will I get a certificate?</summary><p>Yes. You'll get a certificate of completion.</p></details>
+    <details><summary>Is my personal data safe?</summary><p>Yes. We follow standard data protection practices under India's DPDP Act, 2023. Your details are used only to run the workshop, share updates and issue your certificate. We never sell your data, and we never see or store your card, UPI or bank details. See our Privacy Policy below.</p></details>
+    <details><summary>How do I contact support?</summary><p>Email us at <a href="mailto:supportgenzai@gmail.com">supportgenzai@gmail.com</a>. We reply to all queries within 48–72 hours.</p></details>
+  </div>
+</section>
+
+<!-- ========== FINAL CTA ========== -->
+<section class="block final" aria-labelledby="last">
+  <div class="wrap">
+    <h2 id="last">700+ non-coders built theirs. Your turn.</h2>
+    <p>The next batch builds live on Saturday, 19 December, 12–3 PM IST. Grab your seat for ₹299.</p>
+    <div class="ticket" id="final-ticket">
+      <div class="facts">
+        <div><b>Sat, 19 Dec</b>Date</div>
+        <div><b>12–3 PM IST</b>3 hours, live</div>
+        <div><b>Online</b>Laptop to build along</div>
+        <div><b>₹299</b>One seat</div>
+      </div>
+      <p class="clock-label">Workshop starts in</p>
+      <div class="clock" data-countdown="boxes">
+        <div><b data-u="d">16</b><span>days</span></div>
+        <div><b data-u="h">00</b><span>hours</span></div>
+        <div><b data-u="m">00</b><span>mins</span></div>
+        <div><b data-u="s">00</b><span>secs</span></div>
+      </div>
+      <p class="clock-over" data-countdown-over>This batch has started. Tap below for the next one.</p>
+      <a class="btn" data-checkout data-cta="final" href="https://superprofile.bio/vp/product-6b0ddbe3148ab500076abdca">Reserve my seat for ₹299<small>Certificate + private WhatsApp community included</small></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="narrow">
+    <p>Questions? Email <a href="mailto:supportgenzai@gmail.com">supportgenzai@gmail.com</a>. We reply within 48–72 hours.</p>
+    <details><summary>Terms and Conditions</summary><div>By buying a seat in the No-Code AI Agents Workshop ("Workshop"), you agree to these terms.
+
+1. The Workshop
+The Workshop is a live online session on Saturday, 19 December, 12 PM – 3 PM IST. Joining details will be shared in our WhatsApp group before the session. You are responsible for your own device, internet connection and joining on time.
+
+2. Refunds
+Refunds are not available for this live workshop. Please read our Refund Policy.
+
+3. One seat, one person
+Your seat is for your personal use only. Please do not share your joining link, or record, copy, resell or share the Workshop or its materials without our written permission.
+
+4. Our content
+All Workshop content, including slides, templates, prompts and recordings (if shared), belongs to us and is protected by intellectual property laws.
+
+5. Respectful behaviour
+Please be respectful to the host and other participants. We may remove anyone who disrupts the session or our community, without a refund.
+
+6. No guaranteed results
+The Workshop is for learning purposes. We do not promise any specific income, clients or business results. Your results depend on your own effort, skills and circumstances.
+
+7. Third-party tools
+The Workshop may use third-party AI tools and platforms. Their own terms, pricing and availability apply, and we are not responsible for changes made by them.
+
+8. Changes to the Workshop
+We may change the schedule, content or platform if needed. We will inform you on WhatsApp and email.
+
+9. Limitation of liability
+To the extent allowed by law, our total liability to you for anything related to the Workshop is limited to the amount you paid for it.
+
+10. Privacy
+Your personal data is handled as described in our Privacy Policy.
+
+11. Governing law and jurisdiction
+These terms are governed by the laws of India. Any dispute will be subject to the exclusive jurisdiction of the courts in Raipur, Chhattisgarh.
+
+12. Contact
+For any support or questions, email us at supportgenzai@gmail.com. We respond to all queries within 48–72 hours.</div></details>
+    <details><summary>Privacy Policy</summary><div>This policy explains how we collect, use and protect your personal data when you register for the No-Code AI Agents Workshop.
+
+1. What we collect
+Your name, email address, phone number and payment confirmation details. Payments are processed by our payment partner. We never see or store your card, UPI or bank details.
+
+2. Why we collect it
+To confirm your registration, give you access to the live workshop and our WhatsApp community, send workshop updates and reminders, issue your certificate of completion, and handle support queries.
+
+3. Legal basis
+We process your data with the consent you give when you register, in line with the Digital Personal Data Protection Act, 2023 and the Information Technology Act, 2000.
+
+4. Sharing
+We do not sell or rent your personal data. We share it only with service providers needed to run the workshop (payment processing, video-conferencing and messaging tools), or when required by law.
+
+5. WhatsApp community
+When you join our WhatsApp group, your name and phone number are visible to other members, as in any WhatsApp group. You can leave the group at any time.
+
+6. Storage and security
+We follow reasonable security practices to protect your data and keep it only for as long as needed for the purposes above, or as required by law.
+
+7. Your rights
+You can ask to access, correct or delete your personal data, or withdraw your consent, at any time by emailing us at supportgenzai@gmail.com. We will respond within 48–72 hours.
+
+8. Updates and offers
+We may tell you about future workshops and programs. You can opt out of these messages at any time.
+
+9. Changes to this policy
+We may update this policy from time to time. The latest version will always be available on this page.
+
+Questions or grievances: email us at supportgenzai@gmail.com. We respond within 48–72 hours.</div></details>
+    <details><summary>Refund Policy</summary><div>This is a one-time live workshop, so refunds are not available once you have bought a seat. This includes cases where you miss the live session or are unable to attend for personal reasons.
+
+If we cancel the workshop, you will get a full refund or a free seat in our next batch, whichever you choose.
+
+If we have to reschedule the workshop, your seat will move to the new date. We will inform you on WhatsApp and email.</div></details>
+    <p class="copy">© 2026 Anurag Manik. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- Sticky mobile CTA -->
+<div class="dock" id="dock" aria-hidden="true">
+  <div class="d-info"><b>₹299 · 19 Dec, live</b><span data-countdown="compact">16d 00h 00m 00s</span></div>
+  <a class="btn" data-checkout data-cta="dock" href="https://superprofile.bio/vp/product-6b0ddbe3148ab500076abdca" tabindex="-1">Reserve seat</a>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  // ---- Settings: change these when the next batch is announced ----
+  var START = new Date('2026-12-19T12:00:00+05:30').getTime(); // workshop start
+  var LENGTH_MS = 3 * 60 * 60 * 1000;                            // 3 hours
+
+  function pad(n){return (n<10?'0':'')+n;}
+  function tick(){
+    var left = START - Date.now();
+    var over = left <= 0;
+    var d=0,h=0,m=0,s=0;
+    if(!over){
+      s=Math.floor(left/1000); d=Math.floor(s/86400); s-=d*86400; h=Math.floor(s/3600); s-=h*3600; m=Math.floor(s/60); s-=m*60;
+    }
+    var compact = over ? (Date.now() < START + LENGTH_MS ? 'Live now' : 'This batch has ended')
+                       : d+'d '+pad(h)+'h '+pad(m)+'m '+pad(s)+'s';
+    document.querySelectorAll('[data-countdown="compact"]').forEach(function(el){el.textContent=compact;});
+    document.querySelectorAll('[data-countdown="boxes"]').forEach(function(el){
+      el.classList.toggle('over',over);
+      el.querySelector('[data-u="d"]').textContent=d;
+      el.querySelector('[data-u="h"]').textContent=pad(h);
+      el.querySelector('[data-u="m"]').textContent=pad(m);
+      el.querySelector('[data-u="s"]').textContent=pad(s);
+    });
+    document.querySelectorAll('[data-countdown-over]').forEach(function(el){el.style.display=over?'block':'none';});
+    document.querySelectorAll('.clock-label').forEach(function(el){el.style.display=over?'none':'';});
+  }
+  tick(); setInterval(tick,1000);
+
+  // ---- Carry ad tracking (utm_*, fbclid) through to checkout ----
+  var q = new URLSearchParams(location.search), keep = new URLSearchParams();
+  q.forEach(function(v,k){ if(/^utm_|^fbclid$|^gclid$/.test(k)) keep.set(k,v); });
+  if([...keep].length){
+    document.querySelectorAll('[data-checkout]').forEach(function(a){
+      var u=new URL(a.href); keep.forEach(function(v,k){u.searchParams.set(k,v);}); a.href=u.toString();
+    });
+  }
+
+  // ---- Chat bubbles appear one by one, once, when scrolled into view ----
+  var phone=document.getElementById('phone');
+  if('IntersectionObserver' in window && phone){
+    phone.querySelectorAll('.msg').forEach(function(m,i){m.style.animationDelay=(i*0.28)+'s';});
+    new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){phone.classList.add('play');o.disconnect();}});},{threshold:.35}).observe(phone);
+  } else if(phone){ phone.classList.add('play'); }
+
+  // ---- Sticky mobile CTA: hidden while another "Reserve" button is on screen ----
+  var dock=document.getElementById('dock');
+  var watched=document.querySelectorAll('.hero .btn, .final .btn, .pricebox .btn, .deal-soft + .btn-wrap .btn');
+  var visible=new Set();
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ e.isIntersecting ? visible.add(e.target) : visible.delete(e.target); });
+      var heroGone = window.scrollY > 300;
+      var show = heroGone && visible.size===0;
+      dock.classList.toggle('show',show);
+      dock.setAttribute('aria-hidden',show?'false':'true');
+      dock.querySelector('a').tabIndex = show?0:-1;
+    });
+    watched.forEach(function(b){io.observe(b);});
+    window.addEventListener('scroll',function(){
+      var show = window.scrollY > 300 && visible.size===0;
+      dock.classList.toggle('show',show);
+      dock.setAttribute('aria-hidden',show?'false':'true');
+      dock.querySelector('a').tabIndex = show?0:-1;
+    },{passive:true});
+  }
+
+  // ---- IBC24 video: load YouTube only when tapped ----
+  var yt=document.getElementById('yt');
+  yt && yt.addEventListener('click',function(){
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/mDIwWkAD1II?autoplay=1';
+    f.title='IBC24 interview with Anurag Manik';
+    f.allow='autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen=true;
+    yt.replaceWith(Object.assign(document.createElement('div'),{className:'yt'}));
+    document.querySelector('.press-grid .yt').appendChild(f);
+  });
+})();
+</script>
+</body>
+</html>
